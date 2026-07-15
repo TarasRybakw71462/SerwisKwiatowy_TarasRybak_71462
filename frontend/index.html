@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serwis Kwiatowy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Serwis Kwiatowy</h1>
+    <p>System obsługi kwiaciarni: klienci, kwiaty i zamówienia</p>
+  </header>
+
+  <nav>
+    <button onclick="showTab('klienci')">Klienci</button>
+    <button onclick="showTab('kwiaty')">Kwiaty</button>
+    <button onclick="showTab('zamowienia')">Zamówienia</button>
+  </nav>
+
+  <main>
+    <section id="klienci" class="tab">
+      <h2>Klienci</h2>
+      <form id="formKlient">
+        <input type="hidden" id="klientId">
+        <input required placeholder="Imię" id="klientImie">
+        <input required placeholder="Nazwisko" id="klientNazwisko">
+        <input required type="email" placeholder="Email" id="klientEmail">
+        <input placeholder="Telefon" id="klientTelefon">
+        <button type="submit">Zapisz</button>
+        <button type="button" class="secondary" onclick="clearKlientForm()">Wyczyść</button>
+      </form>
+
+      <table id="tabelaKlienci">
+        <thead>
+          <tr><th>Id</th><th>Imię</th><th>Nazwisko</th><th>Email</th><th>Telefon</th><th>Akcje</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="kwiaty" class="tab" style="display:none">
+      <h2>Kwiaty</h2>
+      <form id="formKwiat">
+        <input type="hidden" id="kwiatId">
+        <input required placeholder="Nazwa" id="kwiatNazwa">
+        <input required placeholder="Kolor" id="kwiatKolor">
+        <input required type="number" step="0.01" min="0" placeholder="Cena" id="kwiatCena">
+        <input required type="number" min="0" placeholder="Ilość na stanie" id="kwiatIlosc">
+        <button type="submit">Zapisz</button>
+        <button type="button" class="secondary" onclick="clearKwiatForm()">Wyczyść</button>
+      </form>
+
+      <table id="tabelaKwiaty">
+        <thead>
+          <tr><th>Id</th><th>Nazwa</th><th>Kolor</th><th>Cena</th><th>Stan</th><th>Dostępny</th><th>Akcje</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="zamowienia" class="tab" style="display:none">
+      <h2>Zamówienia</h2>
+      <p class="hint">Przy tworzeniu zamówienia system automatycznie oblicza cenę, rabat dla stałego klienta i symuluje wysłanie emaila.</p>
+
+      <form id="formZamowienie">
+        <input type="hidden" id="zamowienieId">
+        <select required id="zamowienieKlientId"></select>
+        <select required id="zamowienieKwiatId"></select>
+        <input required type="number" min="1" placeholder="Ilość" id="zamowienieIlosc">
+        <input placeholder="Adres dostawy" id="zamowienieAdres">
+        <select id="zamowienieStatus">
+          <option value="nowe">nowe</option>
+          <option value="w_realizacji">w realizacji</option>
+          <option value="dostarczone">dostarczone</option>
+          <option value="anulowane">anulowane</option>
+        </select>
+        <button type="submit">Zapisz</button>
+        <button type="button" class="secondary" onclick="clearZamowienieForm()">Wyczyść</button>
+      </form>
+
+      <table id="tabelaZamowienia">
+        <thead>
+          <tr>
+            <th>Id</th><th>Data</th><th>Klient</th><th>Kwiat</th><th>Ilość</th><th>Brutto</th><th>Rabat</th><th>Po rabacie</th><th>Status</th><th>Akcje</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <h3>Symulowane emaile</h3>
+      <div id="emailLog" class="email-log">Brak wiadomości.</div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

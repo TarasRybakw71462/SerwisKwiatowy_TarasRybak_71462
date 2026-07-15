@@ -1,0 +1,23 @@
+{
+  "apiBase": "http://localhost:5000/api",
+  "nowyKlient": {
+    "imie": "Maria",
+    "nazwisko": "Zielinska",
+    "email": "maria@example.com",
+    "telefon": "700800900"
+  },
+  "nowyKwiat": {
+    "nazwa": "Frezja",
+    "kolor": "rozowy",
+    "cena": 9.99,
+    "iloscNaStanie": 25,
+    "dostepny": true
+  },
+  "noweZamowienie": {
+    "klientId": 1,
+    "kwiatId": 1,
+    "ilosc": 3,
+    "adresDostawy": "ul. Kwiatowa 10, Krakow",
+    "status": "nowe"
+  }
+}

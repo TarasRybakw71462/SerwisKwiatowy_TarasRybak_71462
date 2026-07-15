@@ -1,0 +1,132 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff7fb;
+  color: #33202a;
+}
+
+header {
+  padding: 26px 36px;
+  background: linear-gradient(135deg, #f05a9d, #8cc152);
+  color: white;
+}
+
+header h1 { margin: 0 0 6px; }
+header p { margin: 0; }
+
+nav {
+  padding: 14px 36px;
+  background: white;
+  border-bottom: 1px solid #f0d5e2;
+}
+
+nav button, form button {
+  border: none;
+  border-radius: 6px;
+  padding: 9px 16px;
+  margin-right: 8px;
+  cursor: pointer;
+  background: #e84393;
+  color: white;
+  font-weight: bold;
+}
+
+main { padding: 24px 36px; }
+
+.tab {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(80, 30, 55, 0.10);
+}
+
+h2 { margin-top: 0; color: #b61d6a; }
+h3 { color: #6b8e23; }
+
+form {
+  margin: 15px 0 22px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+input, select {
+  padding: 9px;
+  border: 1px solid #e5bfd1;
+  border-radius: 6px;
+  min-width: 150px;
+}
+
+button.secondary { background: #6c757d; }
+button.edit { background: #2f80ed; }
+button.delete { background: #d63031; }
+button.cancel { background: #f39c12; }
+
+button.edit, button.delete, button.cancel {
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 6px 9px;
+  margin: 2px;
+  cursor: pointer;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: white;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+th, td {
+  border: 1px solid #f0d5e2;
+  padding: 9px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #b61d6a;
+  color: white;
+}
+
+tr:nth-child(even) { background: #fffafd; }
+
+.hint {
+  padding: 10px 12px;
+  background: #f8ecf2;
+  border-left: 4px solid #e84393;
+  border-radius: 6px;
+}
+
+.email-log {
+  padding: 12px;
+  background: #f8fff1;
+  border: 1px solid #cde7b0;
+  border-radius: 8px;
+  line-height: 1.55;
+}
+
+.status {
+  display: inline-block;
+  border-radius: 12px;
+  padding: 4px 8px;
+  background: #eeeeee;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.status.nowe { background: #dfefff; color: #1f5f99; }
+.status.w_realizacji { background: #fff2cd; color: #8a5a00; }
+.status.dostarczone { background: #dcf7df; color: #176b2c; }
+.status.anulowane { background: #ffe1df; color: #9b1c1c; }
+
+@media (max-width: 900px) {
+  main, nav, header { padding-left: 16px; padding-right: 16px; }
+  table { font-size: 13px; }
+  input, select { width: 100%; }
+}
